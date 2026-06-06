@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>レンタル衣装 | Photo Studio Lea</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300&family=Zen+Kaku+Gothic+New:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#fdf8f3;--blush:#f0d9cc;--dusty-rose:#c9998a;--deep-rose:#8b5a52;--sage:#b5c4b1;--deep-sage:#7a9474;--gold:#c9a96e;--text-dark:#3a2e2b;--text-mid:#6b5850;--text-light:#9c8880;--red:#b55b5b}
+body{font-family:'Zen Kaku Gothic New',sans-serif;background:var(--cream);color:var(--text-dark)}
+.tab-bar{display:flex;background:white;border-bottom:1px solid var(--blush);position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(139,90,82,0.08)}
+.tab-btn{flex:1;padding:14px 8px;border:none;background:transparent;font-family:inherit;font-size:13px;cursor:pointer;color:var(--text-light);letter-spacing:0.05em;border-bottom:2px solid transparent;transition:all 0.2s}
+.tab-btn.active{color:var(--deep-rose);border-bottom-color:var(--dusty-rose);font-weight:500}
+.pub-hero{text-align:center;padding:60px 20px 40px;background:linear-gradient(160deg,#fdf0e8 0%,var(--cream) 50%,#eef2eb 100%)}
+.pub-studio{font-family:'Cormorant Garamond',serif;font-size:12px;letter-spacing:0.35em;color:var(--gold);text-transform:uppercase;margin-bottom:12px}
+.pub-h1{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,9vw,60px);font-weight:300;color:var(--text-dark);letter-spacing:0.05em;line-height:1.1;margin-bottom:6px}
+.pub-h1 em{font-style:italic;color:var(--dusty-rose)}
+.pub-sub{font-size:12px;color:var(--text-light);letter-spacing:0.1em;margin-bottom:24px}
+.pub-rule{display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px}
+.pub-rule .line{width:50px;height:1px;background:var(--dusty-rose);opacity:0.5}
+.pub-rule .diamond{width:5px;height:5px;background:var(--dusty-rose);transform:rotate(45deg);opacity:0.7}
+.pub-notice{max-width:520px;margin:0 auto;background:white;border:1px solid var(--blush);border-radius:16px;padding:20px 24px;box-shadow:0 4px 20px rgba(139,90,82,0.08)}
+.pub-notice-main{font-size:15px;color:var(--deep-rose);font-weight:500;line-height:1.6;margin-bottom:8px}
+.pub-notice-main strong{font-size:18px}
+.pub-notice-sub{font-size:12px;color:var(--text-mid);border-top:1px dashed var(--blush);padding-top:10px}
+.pub-section{max-width:860px;margin:0 auto;padding:0 16px}
+.pub-sec-header{display:flex;align-items:center;gap:12px;margin:48px 0 20px}
+.pub-sec-icon{width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:15px;flex-shrink:0}
+.icon-girl{background:#f5e0d8}.icon-boy{background:#d8e8f5}.icon-acc{background:#e8f5d8}
+.pub-sec-header h2{font-family:'Cormorant Garamond',serif;font-size:clamp(18px,5vw,26px);font-weight:300;letter-spacing:0.08em}
+.pub-sec-header h2 small{display:block;font-family:'Zen Kaku Gothic New',sans-serif;font-size:10px;letter-spacing:0.2em;color:var(--text-light);margin-bottom:2px}
+.pub-sec-line{flex:1;height:1px;background:linear-gradient(to right,var(--blush),transparent)}
+.pub-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.pub-card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(139,90,82,0.07);transition:transform 0.25s,box-shadow 0.25s;position:relative}
+.pub-card:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(139,90,82,0.13)}
+.pub-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;background:var(--blush)}
+.pub-card-no-img{width:100%;aspect-ratio:3/4;background:linear-gradient(135deg,#f9ede8,#f0e4dd);display:flex;align-items:center;justify-content:center;font-size:32px;color:var(--dusty-rose);opacity:0.4}
+.pub-card-body{padding:10px 12px 12px}
+.pub-card-name{font-size:13px;font-weight:500;margin-bottom:3px;line-height:1.4}
+.pub-card-size{font-size:11px;color:var(--text-light)}
+.badge{position:absolute;top:8px;right:8px;font-size:9px;padding:2px 7px;border-radius:20px;font-weight:500;color:white;letter-spacing:0.05em}
+.badge-paid{background:var(--deep-rose)}.badge-free{background:var(--deep-sage)}
+.pub-acc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:14px}
+.pub-acc-card{background:white;border-radius:14px;overflow:hidden;box-shadow:0 2px 12px rgba(139,90,82,0.07);display:flex;align-items:center;transition:transform 0.25s,box-shadow 0.25s}
+.pub-acc-card:hover{transform:translateY(-3px);box-shadow:0 6px 24px rgba(139,90,82,0.13)}
+.pub-acc-card img{width:90px;height:90px;object-fit:cover;flex-shrink:0}
+.pub-acc-card .pub-card-no-img{width:90px;height:90px;aspect-ratio:unset;flex-shrink:0;font-size:24px}
+.pub-acc-card .pub-card-body{padding:12px 14px}
+.pub-footer{text-align:center;padding:56px 20px 72px;color:var(--text-light);font-size:12px;line-height:2.2}
+.pub-footer .studio{font-family:'Cormorant Garamond',serif;font-size:18px;color:var(--gold);letter-spacing:0.2em;margin-top:16px;display:block}
+/* ADMIN */
+.admin-wrap{max-width:700px;margin:0 auto;padding:24px 16px 80px}
+.admin-title{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:300;margin-bottom:4px}
+.admin-desc{font-size:12px;color:var(--text-light);margin-bottom:20px}
+.admin-add-btn{width:100%;padding:13px;border:2px dashed var(--blush);background:transparent;border-radius:12px;font-family:inherit;font-size:14px;color:var(--dusty-rose);cursor:pointer;margin-bottom:20px;transition:background 0.2s}
+.admin-add-btn:hover{background:#fdf0e8}
+.admin-category{margin-bottom:28px}
+.admin-cat-label{font-size:11px;letter-spacing:0.2em;color:var(--text-light);text-transform:uppercase;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.admin-cat-label::after{content:'';flex:1;height:1px;background:var(--blush)}
+.admin-card{background:white;border-radius:14px;padding:14px;display:flex;gap:14px;align-items:flex-start;box-shadow:0 2px 10px rgba(139,90,82,0.06);margin-bottom:10px}
+.admin-thumb{width:72px;height:72px;border-radius:10px;object-fit:cover;background:var(--blush);flex-shrink:0;cursor:pointer;border:2px solid transparent;transition:border-color 0.2s}
+.admin-thumb:hover{border-color:var(--dusty-rose)}
+.admin-thumb-placeholder{width:72px;height:72px;border-radius:10px;background:linear-gradient(135deg,#f9ede8,#f0e4dd);display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0;cursor:pointer;border:2px dashed var(--blush);transition:border-color 0.2s}
+.admin-thumb-placeholder:hover{border-color:var(--dusty-rose)}
+.admin-fields{flex:1;display:flex;flex-direction:column;gap:8px}
+.admin-row{display:flex;gap:8px;flex-wrap:wrap}
+.admin-input{flex:1;min-width:100px;padding:7px 10px;border:1px solid var(--blush);border-radius:8px;font-family:inherit;font-size:13px;color:var(--text-dark);background:var(--cream);outline:none;transition:border-color 0.2s}
+.admin-input:focus{border-color:var(--dusty-rose)}
+.admin-select{padding:7px 10px;border:1px solid var(--blush);border-radius:8px;font-family:inherit;font-size:13px;background:var(--cream);color:var(--text-dark);outline:none;cursor:pointer}
+.admin-label-row{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--text-mid)}
+.admin-toggle{width:36px;height:20px;background:var(--sage);border-radius:10px;position:relative;cursor:pointer;transition:background 0.2s;flex-shrink:0;border:none}
+.admin-toggle.on{background:var(--deep-rose)}
+.admin-toggle::after{content:'';position:absolute;top:2px;left:2px;width:16px;height:16px;background:white;border-radius:50%;transition:left 0.2s}
+.admin-toggle.on::after{left:18px}
+.admin-del-btn{padding:7px 12px;background:transparent;border:1px solid #f5d0d0;border-radius:8px;color:var(--red);font-size:12px;cursor:pointer;transition:background 0.2s;white-space:nowrap}
+.admin-del-btn:hover{background:#fff0f0}
+.admin-img-input{width:100%;padding:7px 10px;border:1px solid var(--blush);border-radius:8px;font-family:inherit;font-size:12px;color:var(--text-mid);background:var(--cream);outline:none}
+.admin-img-input:focus{border-color:var(--dusty-rose)}
+.img-modal-overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:200;display:flex;align-items:center;justify-content:center;padding:20px}
+.img-modal{background:white;border-radius:20px;padding:24px;width:100%;max-width:440px;box-shadow:0 20px 60px rgba(0,0,0,0.2)}
+.img-modal h3{font-size:16px;margin-bottom:4px}
+.img-modal p{font-size:12px;color:var(--text-light);margin-bottom:16px}
+.img-modal-preview{width:100%;height:180px;object-fit:contain;border-radius:10px;background:var(--cream);margin-bottom:14px}
+.img-modal-actions{display:flex;gap:10px}
+.btn-primary{flex:1;padding:10px;background:var(--deep-rose);color:white;border:none;border-radius:10px;font-family:inherit;font-size:14px;cursor:pointer}
+.btn-ghost{flex:1;padding:10px;background:transparent;border:1px solid var(--blush);border-radius:10px;font-family:inherit;font-size:14px;color:var(--text-mid);cursor:pointer}
+.save-toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--text-dark);color:white;padding:10px 20px;border-radius:20px;font-size:13px;z-index:300;opacity:0;transition:opacity 0.3s;pointer-events:none}
+.save-toast.show{opacity:1}
+.hidden{display:none!important}
+</style>
+</head>
+<body>
+
+<div class="tab-bar">
+  <button class="tab-btn active" id="tab-public" onclick="showTab('public')">🌸 公開ページ</button>
+  <button class="tab-btn" id="tab-admin" onclick="showTab('admin')">✏️ 管理・編集</button>
+</div>
+
+<!-- PUBLIC PAGE -->
+<div id="page-public">
+  <div class="pub-hero">
+    <p class="pub-studio">Photo Studio Lea — 貸し出し衣装</p>
+    <h1 class="pub-h1">Rental<br><em>Costume</em></h1>
+    <p class="pub-sub">レンタル衣装一覧</p>
+    <div class="pub-rule">
+      <span class="line"></span><span class="diamond"></span><span class="line"></span>
+    </div>
+    <div class="pub-notice">
+      <p class="pub-notice-main">主役のお子様<strong>１名</strong>は<strong>無料</strong>でご利用いただけます♪<br><small style="font-size:11px;color:var(--text-light)">（別途料金のものを除く）</small></p>
+      <p class="pub-notice-sub">２人目以降のレンタルは <strong>１着 500円</strong> で承っております ＊</p>
+    </div>
+  </div>
+  <div class="pub-section" id="pub-content"></div>
+  <div class="pub-footer">
+    <p>衣装についてご不明な点はお気軽にお問い合わせください</p>
+    <p style="margin-top:4px;font-size:11px">掲載の衣装は在庫状況により変わる場合がございます</p>
+    <span class="studio">Photo Studio Lea</span>
+  </div>
+</div>
+
+<!-- ADMIN PAGE -->
+<div id="page-admin" class="hidden">
+  <div class="admin-wrap">
+    <p class="admin-title">衣装を管理する</p>
+    <p class="admin-desc">画像・名前・サイズ・料金を編集できます。変更は自動で保存されます。</p>
+    <button class="admin-add-btn" onclick="addCostume()">＋ 衣装を追加する</button>
+    <div id="admin-content"></div>
+  </div>
+</div>
+
+<!-- IMG MODAL -->
+<div class="img-modal-overlay hidden" id="img-modal" onclick="closeModal()">
+  <div class="img-modal" onclick="event.stopPropagation()">
+    <h3>画像URLを変更</h3>
+    <p>画像のURLを貼り付けてください</p>
+    <img id="modal-preview" class="img-modal-preview" src="" alt="preview" onerror="this.style.display='none'">
+    <input class="admin-input" id="modal-url-input" style="width:100%;margin-bottom:14px" placeholder="https://..." oninput="updateModalPreview()">
+    <div class="img-modal-actions">
+      <button class="btn-ghost" onclick="closeModal()">キャンセル</button>
+      <button class="btn-primary" onclick="applyImg()">適用する</button>
+    </div>
+  </div>
+</div>
+
+<div class="save-toast" id="toast">✓ 保存しました</div>
+
+<script>
+const STORAGE_KEY = 'lea-costumes-v1';
+const INITIAL = [
+  {id:1,category:'girl',name:'ロンパース',size:'70cm',paid:false,img:'https://photostudiolea.my.canva.site/images/24a81ad5c4d6d6b2908a2fbe8c947543.png'},
+  {id:2,category:'girl',name:'ワンピース',size:'60・80cm　肩紐で調節可',paid:true,img:'https://photostudiolea.my.canva.site/images/cb0784de747ff34c18aabde0a16b308d.png'},
+  {id:3,category:'girl',name:'ワンピース',size:'80cm',paid:false,img:'https://photostudiolea.my.canva.site/images/b44cb85d3d85ebd7bb45474e3b0088b6.png'},
+  {id:4,category:'girl',name:'ワンピース',size:'90cm',paid:false,img:'https://photostudiolea.my.canva.site/images/11d75915c50143ac4c56a688d79c65cd.png'},
+  {id:5,category:'girl',name:'ブラウス',size:'70・80cm',paid:false,img:'https://photostudiolea.my.canva.site/images/c9e7d73c4f3c9ef62df647b0c640b412.png'},
+  {id:6,category:'girl',name:'ロンパース',size:'80cm',paid:false,img:'https://photostudiolea.my.canva.site/images/5df335fcd222dd1c60207673835783e1.png'},
+  {id:7,category:'girl',name:'かぼちゃパンツ',size:'80cm',paid:false,img:'https://photostudiolea.my.canva.site/images/aec0a040ce3d90fc2176272874c96060.png'},
+  {id:8,category:'girl',name:'ブルマ',size:'70cm',paid:false,img:'https://photostudiolea.my.canva.site/images/5b8080344a3be5c3a8ec3b4fadcf2821.png'},
+  {id:9,category:'boy',name:'セットアップ',size:'80cm',paid:true,img:'https://photostudiolea.my.canva.site/images/3583b4a97c2dfdc2325b06410bffc51d.png'},
+  {id:10,category:'boy',name:'セットアップ',size:'80cm',paid:true,img:'https://photostudiolea.my.canva.site/images/c058b39a975835e16bd53ec538e12236.png'},
+  {id:11,category:'boy',name:'セットアップ',size:'80cm',paid:false,img:'https://photostudiolea.my.canva.site/images/0abd0bdb1a69b2b5c67c041d0b31c2e0.png'},
+  {id:12,category:'boy',name:'セットアップ',size:'90cm',paid:false,img:'https://photostudiolea.my.canva.site/images/61423518a68761b6d0dc0af4f3d8944b.png'},
+  {id:13,category:'boy',name:'シャツ',size:'100cm',paid:false,img:'https://photostudiolea.my.canva.site/images/d0508faaddf48a055e506acf88ed4713.png'},
+  {id:14,category:'acc',name:'オムツカバー',size:'60〜80cm',paid:false,img:'https://photostudiolea.my.canva.site/images/84d706d968a1fac8a3d6e2942b6c1def.png'},
+  {id:15,category:'acc',name:'天使の羽',size:'フリーサイズ',paid:false,img:'https://photostudiolea.my.canva.site/images/b8c576d709dfd824f187ac22fcacb575.png'},
+  {id:16,category:'acc',name:'つけ襟',size:'フリーサイズ',paid:false,img:'https://photostudiolea.my.canva.site/images/bc3223138e44db31924fb092cbc1e72f.png'},
+];
+
+const CATS = {
+  girl:{label:'女の子',icon:'🎀',sub:"GIRL'S",cls:'icon-girl'},
+  boy:{label:'男の子',icon:'🎠',sub:"BOY'S",cls:'icon-boy'},
+  acc:{label:'小物・アクセサリー',icon:'✨',sub:'ACCESSORIES',cls:'icon-acc'},
+};
+
+let costumes = [];
+let modalTargetId = null;
+
+function load(){
+  try{ costumes = JSON.parse(localStorage.getItem(STORAGE_KEY)) || INITIAL; }
+  catch{ costumes = INITIAL; }
+  render();
+}
+
+function save(){
+  localStorage.setItem(STORAGE_KEY, JSON.stringify(costumes));
+  const t = document.getElementById('toast');
+  t.classList.add('show');
+  setTimeout(()=>t.classList.remove('show'), 2000);
+}
+
+function showTab(tab){
+  document.getElementById('page-public').classList.toggle('hidden', tab!=='public');
+  document.getElementById('page-admin').classList.toggle('hidden', tab!=='admin');
+  document.getElementById('tab-public').classList.toggle('active', tab==='public');
+  document.getElementById('tab-admin').classList.toggle('active', tab==='admin');
+}
+
+function render(){
+  renderPublic();
+  renderAdmin();
+}
+
+function imgEl(c, cls, w, h){
+  const ratio = cls==='acc' ? '' : 'aspect-ratio:3/4;';
+  if(c.img){
+    return `<img src="${c.img}" alt="${c.name}" class="${cls}" style="width:${w};height:${h}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="pub-card-no-img" style="display:none;width:${w};height:${h};${ratio}">👗</div>`;
+  }
+  return `<div class="pub-card-no-img" style="width:${w};height:${h};${ratio}">👗</div>`;
+}
+
+function renderPublic(){
+  const el = document.getElementById('pub-content');
+  let html = '';
+  ['girl','boy','acc'].forEach(cat=>{
+    const items = costumes.filter(c=>c.category===cat);
+    if(!items.length) return;
+    const {label,icon,sub,cls} = CATS[cat];
+    html += `<div class="pub-sec-header"><div class="pub-sec-icon ${cls}">${icon}</div><h2><small>${sub}</small>${label}</h2><div class="pub-sec-line"></div></div>`;
+    if(cat==='acc'){
+      html += '<div class="pub-acc-grid">';
+      items.forEach(c=>{
+        html += `<div class="pub-acc-card">${imgEl(c,'',90+'px',90+'px')}<div class="pub-card-body"><p class="pub-card-name">${c.name}</p><p class="pub-card-size">${c.size}</p></div></div>`;
+      });
+      html += '</div>';
+    } else {
+      html += '<div class="pub-grid">';
+      items.forEach(c=>{
+        html += `<div class="pub-card">${imgEl(c,'','100%','auto')}<div class="pub-card-body"><p class="pub-card-name">${c.name}</p><p class="pub-card-size">${c.size}</p></div><span class="badge ${c.paid?'badge-paid':'badge-free'}">${c.paid?'＋500円':'無料'}</span></div>`;
+      });
+      html += '</div>';
+    }
+  });
+  el.innerHTML = html;
+}
+
+function renderAdmin(){
+  const el = document.getElementById('admin-content');
+  let html = '';
+  ['girl','boy','acc'].forEach(cat=>{
+    const items = costumes.filter(c=>c.category===cat);
+    if(!items.length) return;
+    const {label,icon} = CATS[cat];
+    html += `<div class="admin-category"><p class="admin-cat-label">${icon} ${label}</p>`;
+    items.forEach(c=>{
+      const thumb = c.img
+        ? `<img src="${c.img}" class="admin-thumb" onclick="openModal(${c.id})" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'"><div class="admin-thumb-placeholder" style="display:none" onclick="openModal(${c.id})">📷</div>`
+        : `<div class="admin-thumb-placeholder" onclick="openModal(${c.id})">📷</div>`;
+      html += `<div class="admin-card">${thumb}
+        <div class="admin-fields">
+          <div class="admin-row">
+            <input class="admin-input" value="${c.name}" placeholder="衣装名" oninput="updateField(${c.id},'name',this.value)">
+            <input class="admin-input" value="${c.size}" placeholder="サイズ" oninput="updateField(${c.id},'size',this.value)">
+          </div>
+          <div class="admin-row">
+            <select class="admin-select" onchange="updateField(${c.id},'category',this.value)">
+              <option value="girl" ${c.category==='girl'?'selected':''}>👗 女の子</option>
+              <option value="boy" ${c.category==='boy'?'selected':''}>👔 男の子</option>
+              <option value="acc" ${c.category==='acc'?'selected':''}>✨ 小物</option>
+            </select>
+            <div class="admin-label-row">
+              <button class="admin-toggle ${c.paid?'on':''}" onclick="togglePaid(${c.id})"></button>
+              <span id="paid-label-${c.id}">${c.paid?'＋500円':'無料'}</span>
+            </div>
+            <button class="admin-del-btn" onclick="deleteCostume(${c.id})">削除</button>
+          </div>
+          <input class="admin-img-input" value="${c.img}" placeholder="画像URL" oninput="updateField(${c.id},'img',this.value)">
+        </div>
+      </div>`;
+    });
+    html += '</div>';
+  });
+  el.innerHTML = html;
+}
+
+function updateField(id, field, value){
+  costumes = costumes.map(c => c.id===id ? {...c,[field]:value} : c);
+  save();
+  if(field==='img'||field==='category') render();
+  else renderPublic();
+}
+
+function togglePaid(id){
+  costumes = costumes.map(c => c.id===id ? {...c,paid:!c.paid} : c);
+  save(); render();
+}
+
+function addCostume(){
+  costumes.push({id:Date.now(),category:'girl',name:'新しい衣装',size:'',paid:false,img:''});
+  save(); render();
+}
+
+function deleteCostume(id){
+  if(!confirm('この衣装を削除しますか？')) return;
+  costumes = costumes.filter(c=>c.id!==id);
+  save(); render();
+}
+
+function openModal(id){
+  modalTargetId = id;
+  const c = costumes.find(x=>x.id===id);
+  document.getElementById('modal-url-input').value = c.img||'';
+  const prev = document.getElementById('modal-preview');
+  prev.src = c.img||''; prev.style.display = c.img?'block':'none';
+  document.getElementById('img-modal').classList.remove('hidden');
+}
+
+function closeModal(){ document.getElementById('img-modal').classList.add('hidden'); }
+
+function updateModalPreview(){
+  const url = document.getElementById('modal-url-input').value;
+  const prev = document.getElementById('modal-preview');
+  prev.src = url; prev.style.display = url?'block':'none';
+}
+
+function applyImg(){
+  const url = document.getElementById('modal-url-input').value;
+  updateField(modalTargetId,'img',url);
+  closeModal();
+}
+
+load();
+</script>
+</body>
+</html>
